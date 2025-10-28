@@ -29,25 +29,26 @@ class book:
 
             def __borrow__(self):
                 return True
+from abc import ABC, abstractmethod
+class Library(ABC):
+    @abstractmethod
+    def add_book(self, b):
+        pass
 
-        class Library:
-            def __init__(self):
-                self.__books = []
+    @abstractmethod
+    def find_books_by_author(self, author):
+        pass
 
-            def add_book(self, b):
-                self.__books.append(b)
+    @abstractmethod
+    def __len__(self):
+        pass
 
-            def find_books_by_author(self, author):
-                return [b for b in self.__books if b.author == author]
-
-            def __len__(self):
-                return len(self.__books)
-
-            def __getitem__(self, idx):
-                return self.__books[idx]
+    @abstractmethod
+    def __getitem__(self, idx):
+        pass
 
         b1 = book("1984", "George Orwell", "9780451524935", 2)
-        b2 = EBook("Zero to One", "Peter Thiel", "9780804139298", 0, 2.8)
+        b2 = book("Zero to One", "Peter Thiel", "9780804139298", 0)
         b3 = book("Animal Farm", "George Orwell", "9780451526342", 3)
 
         library = Library()
@@ -55,14 +56,11 @@ class book:
         library.add_book(b2)
         library.add_book(b3)
 
-        b1.__borrow__()
-        b1.__return_book__()
-        b2.__borrow__()
-
         found = library.find_books_by_author("George Orwell")
         for fb in found:
             print(fb)
         print(len(library))
         print(library[1])
+
 
     
